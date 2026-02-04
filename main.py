@@ -1,6 +1,7 @@
 import pygame
+import sys
 from constants import SCREEN_WIDTH, SCREEN_HEIGHT
-from logger import log_state
+from logger import log_state, log_event
 from player import Player
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
@@ -26,7 +27,7 @@ def main():
 
     x = SCREEN_WIDTH / 2
     y = SCREEN_HEIGHT / 2
-    Player(x, y)
+    player = Player(x, y)
 
     while True:
         log_state()
@@ -37,6 +38,14 @@ def main():
         screen.fill('black')
 
         updatable.update(dt)
+
+        for asteroid in asteroids:
+            has_collided = asteroid.collides_with(player)
+
+            if has_collided:
+                log_event("player_hit")
+                print("Game over!")
+                sys.exit()
         
         for sprite in drawable:
             sprite.draw(screen)
