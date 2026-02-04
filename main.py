@@ -57,7 +57,7 @@ def main():
 
                 if has_collided:
                     log_event('asteroid_shot')
-                    asteroid.kill()
+                    asteroid.split()
                     shot.kill()
         
         for sprite in drawable:
